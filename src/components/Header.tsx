@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
-import { NAV_LINKS, CONTACT } from '@/data/content';
+import { Menu, X, Info } from 'lucide-react';
+import { NAV_LINKS } from '@/data/content';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -27,11 +27,23 @@ export default function Header() {
   const dark = scrolled || open;
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         dark ? 'bg-coal/95 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-md' : 'bg-transparent'
       }`}
     >
+      {/* Always-visible notice: the whole site is a fictional demo. */}
+      <div role="note" className="bg-champagne text-coal">
+        <p className="container-lux flex flex-col items-center justify-center gap-0.5 py-2 text-center md:flex-row md:gap-4">
+          <span lang="ar" dir="rtl" className="text-base font-bold md:text-lg">
+            كل ما في هذا الموقع وهمي، وهو للتجربة فقط
+          </span>
+          <span lang="en" dir="ltr" className="text-xs font-medium md:text-sm">
+            Everything on this site is fictional — for demo purposes only
+          </span>
+        </p>
+      </div>
       <div className="container-lux flex h-20 items-center justify-between md:h-24">
         <Link to="/" className="group flex items-center gap-3" aria-label="رِوَاس — الرئيسية">
           <svg viewBox="0 0 64 64" className="h-10 w-10 transition-transform duration-500 group-hover:rotate-6" aria-hidden="true">
@@ -46,7 +58,7 @@ export default function Header() {
               رِوَاس
             </span>
             <span className={`block text-[10px] tracking-widest2 transition-colors duration-500 ${dark ? 'text-ivory/60' : 'text-ivory/70'}`}>
-              للمحاماة والاستشارات القانونية
+              مفهوم افتراضي لمكتب محاماة
             </span>
           </span>
         </Link>
@@ -77,55 +89,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <a
-            href={CONTACT.phoneHref}
-            dir="ltr"
-            className={`hidden items-center gap-2 text-sm transition-colors duration-300 hover:text-champagne md:flex ${
-              dark ? 'text-ivory/85' : 'text-ivory'
-            }`}
-          >
-            <Phone className="h-4 w-4" />
-            <span>{CONTACT.phone}</span>
-          </a>
-          <button
-            onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-11 w-11 items-center justify-center border transition-colors duration-300 lg:hidden ${
-              dark ? 'border-ivory/20 text-ivory' : 'border-ivory/30 text-ivory'
-            }`}
-            aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}
-            aria-expanded={open}
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      <div
-        className={`fixed inset-0 top-20 z-40 bg-coal transition-all duration-500 lg:hidden ${
-          open ? 'visible opacity-100' : 'invisible opacity-0'
-        }`}
-      >
-        <nav className="container-lux flex flex-col gap-2 py-10" aria-label="قائمة الجوال">
-          {NAV_LINKS.map((link, i) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
-              className={({ isActive }) =>
-                `heading-font border-b border-ivory/10 py-4 text-2xl transition-all duration-500 ${
-                  open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                } ${isActive ? 'text-champagne' : 'text-ivory'}`
-              }
-            >
-              {link.label}
-            </NavLink>
-          ))}
-          <a href={CONTACT.phoneHref} dir="ltr" className="mt-6 flex items-center gap-3 text-champagne">
-            <Phone className="h-4 w-4" />
-            <span className="text-sm tracking-widest">{CONTACT.phone}</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-  );
-}
+          <Link
+            to="/about"
+            className={`hidden items-center gap-2 border border-champagne/40 px-4 py-2 text-xs tracking-wide transition-colors duration-300 hover:border-champagne hover:text-champagne md:flex ${
+              dark ? 'text-ivory/85' :
