@@ -54,7 +54,7 @@ export default function Contact() {
             لنبدأ الحوار من رسالة واحدة
           </h1>
           <p data-reveal className="mt-6 max-w-2xl text-lg leading-[2] text-ivory/70">
-            أهذا نموذج تجريبي لعرض التصميم فقط، ولن يتواصل معك أحد.
+            هذا نموذج تجريبي لعرض التصميم فقط، ولن يتواصل معك أحد.
           </p>
         </div>
       </section>
