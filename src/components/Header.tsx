@@ -92,4 +92,53 @@ export default function Header() {
           <Link
             to="/about"
             className={`hidden items-center gap-2 border border-champagne/40 px-4 py-2 text-xs tracking-wide transition-colors duration-300 hover:border-champagne hover:text-champagne md:flex ${
-              dark ? 'text-ivory/85' :
+                           dark ? 'text-ivory/85' : 'text-ivory'
+            }`}
+            aria-label="مشروع افتراضي لمعرض الأعمال — Fictional portfolio project"
+          >
+            <Info className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>مشروع افتراضي</span>
+          </Link>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className={`inline-flex h-11 w-11 items-center justify-center border transition-colors duration-300 lg:hidden ${
+              dark ? 'border-ivory/20 text-ivory' : 'border-ivory/30 text-ivory'
+            }`}
+            aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}
+            aria-expanded={open}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+    </header>
+
+      <div
+        className={`fixed inset-0 z-40 bg-coal pt-40 transition-all duration-500 lg:hidden ${
+          open ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      >
+        <nav className="container-lux flex flex-col gap-2 py-10" aria-label="قائمة الجوال">
+          {NAV_LINKS.map((link, i) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              style={{ transitionDelay: open ? `${i * 40}ms` : '0ms' }}
+              className={({ isActive }) =>
+                `heading-font border-b border-ivory/10 py-4 text-2xl transition-all duration-500 ${
+                  open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                } ${isActive ? 'text-champagne' : 'text-ivory'}`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
+          <Link to="/about" className="mt-6 flex items-center gap-3 text-champagne">
+            <Info className="h-4 w-4" aria-hidden="true" />
+            <span className="text-sm">مشروع افتراضي لمعرض الأعمال</span>
+          </Link>
+        </nav>
+      </div>
+    </>
+  );
+}
