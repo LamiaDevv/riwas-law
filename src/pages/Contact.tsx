@@ -2,7 +2,6 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useScrollReveal } from '@/lib/animations';
 import { usePageTitle } from '@/lib/navigation';
-import { submitContactMessage } from '@/lib/supabase';
 import { SERVICES, CONTACT } from '@/data/content';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
@@ -26,14 +25,10 @@ export default function Contact() {
     if (status === 'sending') return;
     setStatus('sending');
     setErrorMsg('');
-    try {
-      await submitContactMessage({
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim() || undefined,
-        service: form.service || undefined,
-        message: form.message.trim(),
-      });
+        // Demo only: nothing is sent or stored anywhere.
+    setStatus('success');
+    setForm(initialForm);
+    
       setStatus('success');
       setForm(initialForm);
     } catch {
@@ -77,20 +72,20 @@ export default function Contact() {
           <div className="lg:col-span-3">
             <h2 data-reveal className="heading-font text-3xl text-coal md:text-4xl">نموذج التواصل</h2>
             <p data-reveal className="mt-4 text-sm leading-[1.9] text-coal-muted">
-              جميع المعلومات التي تشاركها معنا سرية تماماً ومحمية بأمانة المهنة.
+           هذا النموذج للتجربة فقط: لا يُرسل ولا يُخزَّن أي شيء. لا تكتب بياناتك الحقيقية ولا تفاصيل أي قضية
             </p>
 
             {status === 'success' ? (
               <div data-reveal className="mt-10 flex flex-col items-start gap-6 border border-champagne/50 bg-white p-12">
                 <CheckCircle2 className="h-12 w-12 text-champagne-dark" />
                 <div>
-                  <h3 className="heading-font text-2xl text-coal">وصلتنا رسالتك بنجاح</h3>
+                  <h3 className="heading-font text-2xl text-coal">اكتملت التجربة</h3>
                   <p className="mt-3 text-sm leading-[1.9] text-coal-muted">
-                    شكراً لثقتك. سيتواصل معك أحد مستشارينا خلال يوم عمل واحد لتأكيد موعد الاستشارة.
+                   هذا عرض تجريبي فقط؛ لم يُرسل ولم يُخزَّن شيء، ولن يتواصل معك أحد.
                   </p>
                 </div>
                 <button onClick={() => setStatus('idle')} className="btn-gold">
-                  إرسال رسالة أخرى
+                  تجربة أخرى
                 </button>
               </div>
             ) : (
@@ -181,7 +176,7 @@ export default function Contact() {
                 )}
 
                 <button type="submit" disabled={status === 'sending'} className="btn-solid group w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-                  {status === 'sending' ? 'جارٍ الإرسال…' : 'إرسال الطلب'}
+           {status === 'sending' ? 'جارٍ التجربة…' : 'جرّب الإرسال (تجريبي)'}
                   <Send className="h-4 w-4" />
                 </button>
               </form>
