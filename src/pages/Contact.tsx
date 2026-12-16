@@ -20,21 +20,14 @@ export default function Contact() {
   const update = (key: keyof typeof initialForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  async function onSubmit(e: FormEvent) {
+    async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (status === 'sending') return;
     setStatus('sending');
     setErrorMsg('');
-        // Demo only: nothing is sent or stored anywhere.
+    // Demo only: nothing is sent or stored anywhere.
     setStatus('success');
     setForm(initialForm);
-    
-      setStatus('success');
-      setForm(initialForm);
-    } catch {
-      setStatus('error');
-      setErrorMsg('تعذر إرسال رسالتك الآن. جرّب مرة أخرى أو اتصل بنا مباشرة.');
-    }
   }
 
   const inputClass =
@@ -61,7 +54,7 @@ export default function Contact() {
             لنبدأ الحوار من رسالة واحدة
           </h1>
           <p data-reveal className="mt-6 max-w-2xl text-lg leading-[2] text-ivory/70">
-            أخبرنا بتفاصيل موضوعك، وسيتواصل معك أحد مستشارينا خلال يوم عمل واحد.
+            أهذا نموذج تجريبي لعرض التصميم فقط، ولن يتواصل معك أحد.
           </p>
         </div>
       </section>
